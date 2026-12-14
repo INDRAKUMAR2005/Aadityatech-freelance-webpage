@@ -48,8 +48,8 @@ navLinks.querySelectorAll('a').forEach(link => {
         const dist = Math.hypot(dx, dy);
         if (dist < 155) {
           ctx.strokeStyle = a.orange
-            ? `rgba(255, 107, 0, ${(1 - dist / 155) * 0.22})`
-            : `rgba(0, 229, 255, ${(1 - dist / 155) * 0.22})`;
+            ? `rgba(234, 88, 12, ${(1 - dist / 155) * 0.25})`
+            : `rgba(0, 119, 182, ${(1 - dist / 155) * 0.25})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -58,7 +58,7 @@ navLinks.querySelectorAll('a').forEach(link => {
         }
       }
 
-      ctx.fillStyle = a.orange ? '#ff6b00' : '#00e5ff';
+      ctx.fillStyle = a.orange ? '#ea580c' : '#0077b6';
       ctx.beginPath();
       ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
       ctx.fill();
