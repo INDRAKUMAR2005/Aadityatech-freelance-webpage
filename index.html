@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AADITYA TECH | Robot Integration, Commissioning &amp; Breakdown Service — Chennai</title>
+  <meta name="description" content="AADITYA TECH — Industrial Robot Integration, Installation & Commissioning, Application Prove Out (Welding, Handling, Palletising), Periodic Maintenance & Breakdown Service in Padi, Chennai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated PCB Circuit Canvas -->
+  <canvas id="pcb-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Telemetry Bar -->
+  <div class="telemetry-bar">
+    <div class="container telemetry-inner">
+      <div class="telemetry-left">
+        <span class="led-indicator" aria-hidden="true"></span>
+        <span class="mono-tag">SYS: ONLINE // PADI, CHENNAI - 600050</span>
+        <span class="divider-pipe">|</span>
+        <span class="mono-tag gst-chip">GSTIN: <strong>33CFHPK6253H1ZG</strong></span>
+      </div>
+      <div class="telemetry-right">
+        <a href="tel:+918778474470" class="telemetry-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 87784 74470
+        </a>
+        <a href="mailto:aadityatech123@gmail.com" class="telemetry-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          aadityatech123@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-lockup" aria-label="AADITYA TECH Home">
+        <div class="logo-frame">
+          <img src="logo/logo1.jpeg" alt="AADITYA TECH Logo" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">AADITYA <span class="accent-orange">TECH</span></span>
+          <span class="brand-sub">ROBOTICS &amp; INDUSTRIAL AUTOMATION</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#services" class="nav-link">Core Services</a>
+        <a href="#applications" class="nav-link">Prove-Out</a>
+        <a href="#breakdown" class="nav-link">Breakdown Lab</a>
+        <a href="#gallery" class="nav-link">Project Gallery</a>
+        <a href="#contact" class="nav-link nav-cta">Dispatch / Quote</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="circuit-badge">
+            <span class="pulse-dot"></span>
+            <span>INDUSTRIAL ROBOTICS &amp; CONTROL SYSTEMS // CHENNAI</span>
+          </div>
+          <h1 class="hero-title">
+            Precision <span class="text-cyan">Robot Integration</span> &amp; <span class="text-orange">Turnkey Automation</span>
+          </h1>
+          <p class="hero-desc">
+            From 6-axis robotic cell commissioning and welding/palletising application prove-outs to critical motor, gearbox, and control-panel breakdown recovery — engineered for zero-downtime manufacturing.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span>Request Engineering Support</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="tel:+918778474470" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>24/7 Breakdown: +91 87784 74470</span>
+            </a>
+          </div>
+
+          <!-- Electronics HUD Metrics -->
+          <div class="hud-metrics">
+            <div class="hud-metric">
+              <span class="hud-val">05</span>
+              <span class="hud-label">Core Automation Pillars</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-val">6-AXIS</span>
+              <span class="hud-label">Integration &amp; 7th-Axis RTU</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-val">&lt; 24H</span>
+              <span class="hud-label">Chennai Breakdown Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive HUD Showcase -->
+        <div class="hero-visual">
+          <div class="hud-frame">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="hud-header-bar">
+              <span class="mono-mini">CELL_MONITOR // LIVE_PREVIEW</span>
+              <span class="mono-mini status-ok">ARC_ACTIVE ●</span>
+            </div>
+
+            <div class="hero-slider" id="hero-slider">
+              <div class="hero-slide active" data-caption="Gantry Robotic Arc Welding &amp; HMI Control Cell">
+                <img src="photos/WhatsApp Image 2026-12-14 at 8.06.30 PM.jpeg" alt="Robotic arc welding gantry cell with HMI control console" />
+              </div>
+              <div class="hero-slide" data-caption="Multi-Station Rotary Indexing Cell &amp; Andon Stack">
+                <img src="photos/8.jpeg" alt="Rotary indexing automated welding cell with HMI and stack light" />
+              </div>
+              <div class="hero-slide" data-caption="Dual-Robot High-Speed Handling &amp; Conveyor Sync">
+                <img src="photos/7.jpeg" alt="Dual articulated handling robots over industrial conveyor" />
+              </div>
+              <div class="hero-slide" data-caption="3D Vision-Guided Bin Picking &amp; Laser Scanning">
+                <img src="photos/9.jpeg" alt="Yellow 6-axis robot with 3D vision laser scanner picking parts" />
+              </div>
+            </div>
+
+            <div class="hud-footer-bar">
+              <span class="hud-caption" id="hero-caption">Gantry Robotic Arc Welding &amp; HMI Control Cell</span>
+              <div class="slider-dots" id="hero-dots" aria-label="Hero showcase slides"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker / Signal Bus -->
+    <div class="signal-bus" aria-hidden="true">
+      <div class="signal-track">
+        <span>⚡ ROBOT INTEGRATION</span>
+        <span>◆ INSTALLATION &amp; COMMISSIONING</span>
+        <span>⚡ APPLICATION PROVE OUT: WELDING • HANDLING • PALLETISING</span>
+        <span>◆ ROBOT SERVICE &amp; PERIODIC MAINTENANCE</span>
+        <span>⚡ BREAKDOWN SERVICE: MOTOR • GEARBOX • CONTROL PANEL LEVEL</span>
+        <span>◆ AADITYA TECH — CHENNAI 600050</span>
+        <span>⚡ ROBOT INTEGRATION</span>
+        <span>◆ INSTALLATION &amp; COMMISSIONING</span>
+        <span>⚡ APPLICATION PROVE OUT: WELDING • HANDLING • PALLETISING</span>
+        <span>◆ ROBOT SERVICE &amp; PERIODIC MAINTENANCE</span>
+        <span>⚡ BREAKDOWN SERVICE: MOTOR • GEARBOX • CONTROL PANEL LEVEL</span>
+      </div>
+    </div>
+
+    <!-- 5 Core Services (Electronic Modules) -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MODULE_01 // CORE CAPABILITIES</span>
+          <h2 class="section-title">Five Pillars of <span class="text-cyan">Robotic Engineering</span></h2>
+          <p class="section-sub">Engineered solutions covering every stage of your robotic cell lifecycle — from CAD layout and commissioning to emergency drive-level recovery.</p>
+        </div>
+
+        <div class="modules-grid">
+          <!-- Module 1 -->
+          <article class="pcb-card" data-service="Robot Integration">
+            <div class="pcb-card-top">
+              <span class="pin-id">CH-01</span>
+              <span class="status-pill">INTEGRATION</span>
+            </div>
+            <div class="pcb-thumb">
+              <img src="photos/6.jpeg" alt="3D CAD model of 7th-axis robot transfer unit and articulated arm" loading="lazy" />
+            </div>
+            <div class="pcb-body">
+              <h3>Robot Integration</h3>
+              <p>Complete robotic workcell design, 6-axis &amp; 7th-axis linear track (RTU) integration, PLC/HMI synchronization, safety interlocks, and end-of-arm tooling.</p>
+              <ul class="spec-list">
+                <li>PLC, Fieldbus &amp; Safety Curtain Interfacing</li>
+                <li>7th-Axis Track &amp; Rotary Positioner Sync</li>
+                <li>Custom Gripper &amp; Welding Torch Dress-Packs</li>
+              </ul>
+            </div>
+            <div class="pcb-footer">
+              <button class="btn-module" onclick="openServiceModal(0)">Inspect Specs →</button>
+            </div>
+          </article>
+
+          <!-- Module 2 -->
+          <article class="pcb-card" data-service="Installation & Commissioning">
+            <div class="pcb-card-top">
+              <span class="pin-id">CH-02</span>
+              <span class="status-pill">COMMISSIONING</span>
+            </div>
+            <div class="pcb-thumb">
+              <img src="photos/3.jpeg" alt="Enclosed automated assembly cell with Siemens HMI and safety curtains" loading="lazy" />
+            </div>
+            <div class="pcb-body">
+              <h3>Installation &amp; Commissioning</h3>
+              <p>Precision mechanical anchoring, control cabinet power-up, I/O loop checks, TCP calibration, and production cycle-time optimization for turnkey handover.</p>
+              <ul class="spec-list">
+                <li>Floor Anchoring, Leveling &amp; Alignment</li>
+                <li>Control Panel Wiring &amp; I/O Verification</li>
+                <li>TCP Calibration &amp; Dry-Run Sign-off</li>
+              </ul>
+            </div>
+            <div class="pcb-footer">
+              <button class="btn-module" onclick="openServiceModal(1)">Inspect Specs →</button>
+            </div>
+          </article>
+
+          <!-- Module 3 -->
+          <article class="pcb-card featured-module" data-service="Application Prove Out">
+            <div class="pcb-card-top">
+              <span class="pin-id">CH-03</span>
+              <span class="status-pill orange">PROVE-OUT</span>
+            </div>
+            <div class="pcb-thumb">
+              <img src="photos/5.jpeg" alt="Articulated welding robot performing precision weld prove-out" loading="lazy" />
+            </div>
+            <div class="pcb-body">
+              <h3>Application Prove Out</h3>
+              <p>Process engineering and cycle validation for <strong>Welding</strong> (MIG/TIG/Spot), <strong>Material Handling</strong> (vision &amp; machine tending), and <strong>Palletising</strong>.</p>
+              <ul class="spec-list">
+                <li>Weld Parameter Tuning &amp; Seam Quality</li>
+                <li>High-Speed Pick, Place &amp; Vision Sync</li>
+                <li>Multi-SKU Palletising Pattern Logic</li>
+              </ul>
+            </div>
+            <div class="pcb-footer">
+              <button class="btn-module" onclick="openServiceModal(2)">Inspect Specs →</button>
+            </div>
+          </article>
+
+          <!-- Module 4 -->
+          <article class="pcb-card" data-service="Robot Service & Periodic Maintenance">
+            <div class="pcb-card-top">
+              <span class="pin-id">CH-04</span>
+              <span class="status-pill">PREVENTIVE</span>
+            </div>
+            <div class="pcb-thumb">
+              <img src="photos/4.jpeg" alt="Automated shaft welding station with digital HMI monitoring" loading="lazy" />
+            </div>
+            <div class="pcb-body">
+              <h3>Robot Service &amp; Periodic Maintenance</h3>
+              <p>Scheduled preventive maintenance programs to extend robot lifespan, eliminate unplanned stops, and preserve micron-level repeatability.</p>
+              <ul class="spec-list">
+                <li>Gearbox Oil &amp; Axis Grease Replacement</li>
+                <li>Encoder Battery &amp; Mastering Verification</li>
+                <li>Cable Harness &amp; Cooling Fan Audit</li>
+              </ul>
+            </div>
+            <div class="pcb-footer">
+              <button class="btn-module" onclick="openServiceModal(3)">Inspect Specs →</button>
+            </div>
+          </article>
+
+          <!-- Module 5 -->
+          <article class="pcb-card" data-service="Breakdown Service">
+            <div class="pcb-card-top">
+              <span class="pin-id">CH-05</span>
+              <span class="status-pill alert">CRITICAL 24/7</span>
+            </div>
+            <div class="pcb-thumb">
+              <img src="photos/8.jpeg" alt="Automated industrial cell control panel and rotary station" loading="lazy" />
+            </div>
+            <div class="pcb-body">
+              <h3>Breakdown Service</h3>
+              <p>Rapid fault isolation and component-level repair across <strong>Motor</strong>, <strong>Gearbox</strong>, and <strong>Control Panel</strong> subsystems to get lines running fast.</p>
+              <ul class="spec-list">
+                <li>Servo Motor, Brake &amp; Encoder Diagnostics</li>
+                <li>RV / Harmonic Gearbox Overhaul &amp; Backlash Fix</li>
+                <li>Drive, Contactor, Relay &amp; PLC Panel Repair</li>
+              </ul>
+            </div>
+            <div class="pcb-footer">
+              <button class="btn-module" onclick="openServiceModal(4)">Inspect Specs →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Application Prove-Out Matrix -->
+    <section class="section section-alt" id="applications">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MODULE_02 // APPLICATION PROVE-OUT MATRIX</span>
+          <h2 class="section-title">Proven Across <span class="text-orange">Welding, Handling &amp; Palletising</span></h2>
+          <p class="section-sub">Switch between our core application domains to inspect hardware configurations, process capabilities, and real cell deployments.</p>
+        </div>
+
+        <div class="app-tabs" role="tablist" aria-label="Application Domains">
+          <button class="app-tab active" role="tab" aria-selected="true" data-tab="welding">
+            <span class="tab-code">01</span> Arc &amp; Spot Welding
+          </button>
+          <button class="app-tab" role="tab" aria-selected="false" data-tab="handling">
+            <span class="tab-code">02</span> Material Handling &amp; Vision
+          </button>
+          <button class="app-tab" role="tab" aria-selected="false" data-tab="palletising">
+            <span class="tab-code">03</span> Conveyor &amp; Palletising
+          </button>
+        </div>
+
+        <div class="app-stage" id="app-stage">
+          <!-- Populated & switched via JS for instant reactivity -->
+          <div class="app-visual-col">
+            <div class="app-image-wrap">
+              <img id="app-img" src="photos/4.jpeg" alt="Robotic welding cell with HMI console" />
+              <div class="app-badge-overlay" id="app-badge">PROVE-OUT // WELDING CELL</div>
+            </div>
+          </div>
+          <div class="app-info-col">
+            <span class="mono-tag text-cyan" id="app-code">APP_SPEC // WLD-01</span>
+            <h3 id="app-title">Precision MIG, TIG &amp; Rotary Fixture Welding</h3>
+            <p id="app-desc">Full weld-path programming, wire-feeder synchronization, arc-on time optimization, and spatter-free seam validation on automotive frames, shafts, and cylindrical assemblies.</p>
+            <div class="app-metrics-grid" id="app-metrics">
+              <div class="metric-box"><span class="m-label">Repeatability</span><span class="m-val">±0.04 mm</span></div>
+              <div class="metric-box"><span class="m-label">Synchronization</span><span class="m-val">Dual-Axis</span></div>
+              <div class="metric-box"><span class="m-label">Interface</span><span class="m-val">HMI + PLC</span></div>
+            </div>
+            <ul class="app-checklist" id="app-list">
+              <li>Touch-sensing &amp; seam tracking parameter setup</li>
+              <li>Custom pneumatic clamping &amp; rotary indexing fixtures</li>
+              <li>Automated torch cleaning &amp; wire-cut station integration</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Schedule Prove-Out Trial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breakdown Service Lab (Motor, Gearbox, Control Panel) -->
+    <section class="section" id="breakdown">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MODULE_03 // DIAGNOSTICS &amp; BREAKDOWN LAB</span>
+          <h2 class="section-title">Component-Level <span class="text-cyan">Breakdown Recovery</span></h2>
+          <p class="section-sub">When a line stops, every minute costs. AADITYA TECH diagnoses and repairs down to the motor, gearbox, and control-panel PCB level.</p>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="diag-card">
+            <div class="diag-icon cyan-glow">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <span class="mono-mini">LVL_01 // SERVO_MOTOR</span>
+            <h3>Motor Level Service</h3>
+            <p>Insulation resistance (Megger) testing, winding fault isolation, holding-brake release &amp; coil replacement, and absolute encoder zeroing/alignment.</p>
+          </div>
+
+          <div class="diag-card">
+            <div class="diag-icon orange-glow">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="mono-mini">LVL_02 // REDUCTION_GEAR</span>
+            <h3>Gearbox Level Service</h3>
+            <p>RV reducer &amp; harmonic drive disassembly, oil-seal replacement, bearing inspection, backlash measurement, and precision re-lubrication.</p>
+          </div>
+
+          <div class="diag-card">
+            <div class="diag-icon cyan-glow">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </div>
+            <span class="mono-mini">LVL_03 // CONTROL_PANEL</span>
+            <h3>Control Panel Level</h3>
+            <p>Servo amplifier &amp; VFD fault troubleshooting, safety relay &amp; contactor replacement, PLC I/O diagnostics, power supply testing, and teach-pendant repair.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Photo Gallery Showcase (All 9 Photos Used Creatively) -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MODULE_04 // DEPLOYMENT ARCHIVE</span>
+          <h2 class="section-title">Automation Cells &amp; <span class="text-orange">Field Installations</span></h2>
+          <p class="section-sub">Explore our robotic welding cells, vision-guided picking, palletising conveyors, safety enclosures, and 7th-axis CAD engineering.</p>
+        </div>
+
+        <div class="gallery-filters" role="group" aria-label="Filter project gallery">
+          <button class="filter-btn active" data-filter="all">All Systems (9)</button>
+          <button class="filter-btn" data-filter="welding">Welding Cells</button>
+          <button class="filter-btn" data-filter="handling">Handling &amp; Palletising</button>
+          <button class="filter-btn" data-filter="integration">Integration &amp; CAD</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-item" data-category="welding" data-title="Gantry Robotic Arc Welding Cell" data-desc="Heavy-duty structural frame welding with integrated HMI control pedestal and automated wire feed.">
+            <img src="photos/WhatsApp Image 2026-12-14 at 8.06.30 PM.jpeg" alt="Gantry robotic arc welding cell" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">WELDING</span>
+              <h4>Gantry Arc Welding Cell</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="welding" data-title="Cylindrical &amp; Shaft Welding Station" data-desc="Automated rotary clamping and precision arc welding with digital twin HMI monitoring.">
+            <img src="photos/4.jpeg" alt="Cylindrical shaft welding station" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">WELDING</span>
+              <h4>Shaft Welding Automation</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="welding" data-title="6-Axis Articulated Torch Prove-Out" data-desc="Orange 6-axis industrial robot executing precision MIG welding on modular fixture table.">
+            <img src="photos/5.jpeg" alt="6-axis articulated welding robot" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">PROVE-OUT</span>
+              <h4>6-Axis MIG Welding</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="welding" data-title="Multi-Station Rotary Indexing Cell" data-desc="High-throughput rotary index table with pneumatic clamps, safety fencing, HMI &amp; Andon tower.">
+            <img src="photos/8.jpeg" alt="Rotary indexing automated welding cell" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">COMMISSIONING</span>
+              <h4>Rotary Indexing Cell</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="handling" data-title="Conveyor &amp; Carton Palletising Line" data-desc="End-of-line robotic palletising and curved roller conveyor integration for high-volume packaging.">
+            <img src="photos/2.jpeg" alt="Automated conveyor and robotic palletising line" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">PALLETISING</span>
+              <h4>Conveyor &amp; Box Handling</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="handling" data-title="Dual-Robot Synchronized Gripping" data-desc="Synchronized yellow articulated arms with custom parallel grippers over precision conveyor.">
+            <img src="photos/7.jpeg" alt="Dual articulated handling robots" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">HANDLING</span>
+              <h4>Dual-Arm Pick &amp; Place</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="handling" data-title="3D Vision-Guided Bin Picking" data-desc="Laser-scanned 3D vision guidance enabling random bin picking of forged automotive parts.">
+            <img src="photos/9.jpeg" alt="3D vision guided bin picking robot" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">VISION AI</span>
+              <h4>3D Vision Bin Picking</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="integration" data-title="Enclosed Safety Cell &amp; Control Panel" data-desc="Aluminum-profile safety enclosure with Siemens-class HMI, E-stop circuit, and light curtains.">
+            <img src="photos/3.jpeg" alt="Enclosed automated cell with control panel" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">CONTROL PANEL</span>
+              <h4>Safety Cell &amp; HMI Panel</h4>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="integration" data-title="7th-Axis Linear Track (RTU) CAD Design" data-desc="Complete 3D mechanical &amp; servo-drive engineering for extended-reach robot transfer units.">
+            <img src="photos/6.jpeg" alt="3D CAD model of 7th-axis robot linear track" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">CAD / RTU</span>
+              <h4>7th-Axis Track Engineering</h4>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, GST & Location Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-panel">
+            <span class="section-tag">MODULE_05 // DISPATCH &amp; TERMINAL</span>
+            <h2 class="section-title">Connect with <span class="text-cyan">AADITYA TECH</span></h2>
+            <p class="contact-lead">Need urgent robot breakdown support, commissioning engineers, or a turnkey automation quote in Chennai or across Tamil Nadu? Reach our engineering desk directly.</p>
+
+            <div class="info-cards">
+              <div class="info-row">
+                <span class="info-icon">📍</span>
+                <div>
+                  <h4>Headquarters &amp; Workshop</h4>
+                  <p>NO.10, V.O.C Street, T.M.P Nagar, Padi, Chennai - 600050</p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-icon">📞</span>
+                <div>
+                  <h4>Direct Engineering Hotline</h4>
+                  <p><a href="tel:+918778474470">+91 87784 74470</a></p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-icon">✉️</span>
+                <div>
+                  <h4>Official Email</h4>
+                  <p><a href="mailto:aadityatech123@gmail.com">aadityatech123@gmail.com</a></p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-icon">🧾</span>
+                <div>
+                  <h4>GST Registration</h4>
+                  <p class="mono-gst">33CFHPK6253H1ZG</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-panel">
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              <span class="mono-mini">SERVICE_DISPATCH_FORM.EXE</span>
+            </div>
+            <form id="service-form" class="service-form">
+              <div class="form-row">
+                <label for="client-name">Your Name / Company *</label>
+                <input type="text" id="client-name" name="name" placeholder="e.g., Karthik — Sri Auto Components" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label for="client-phone">Phone Number *</label>
+                  <input type="tel" id="client-phone" name="phone" placeholder="+91 98XXX XXXXX" required />
+                </div>
+                <div class="form-row">
+                  <label for="service-type">Required Service *</label>
+                  <select id="service-type" name="service" required>
+                    <option value="Robot Integration">1. Robot Integration</option>
+                    <option value="Installation & Commissioning">2. Installation &amp; Commissioning</option>
+                    <option value="Application Prove Out (Welding/Handling/Palletising)">3. Application Prove Out</option>
+                    <option value="Robot Service & Periodic Maintenance">4. Periodic Maintenance</option>
+                    <option value="Breakdown Service (Motor/Gearbox/Control Panel)">5. Breakdown Service (Urgent)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="client-msg">Fault / Project Details</label>
+                <textarea id="client-msg" name="message" rows="4" placeholder="Describe robot make/model, alarm code, or application cycle requirements..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Transmit Service Request →
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo/logo1.jpeg" alt="AADITYA TECH" class="footer-logo" />
+        <div>
+          <strong>AADITYA TECH</strong>
+          <p>NO.10, V.O.C Street, T.M.P Nagar, Padi, Chennai - 600050</p>
+          <p class="mono-mini">GSTIN: 33CFHPK6253H1ZG</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Robot Integration</a>
+        <a href="#applications">Application Prove-Out</a>
+        <a href="#breakdown">Breakdown Lab</a>
+        <a href="tel:+918778474470">+91 87784 74470</a>
+        <a href="mailto:aadityatech123@gmail.com">aadityatech123@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> AADITYA TECH. Precision Industrial Robotics &amp; Automation Solutions.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="modal-backdrop" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
+    <div class="lightbox-box">
+      <button class="modal-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Spec Modal -->
+  <div class="modal-backdrop" id="service-modal" aria-hidden="true" role="dialog" aria-label="Service Specifications">
+    <div class="spec-modal-box">
+      <button class="modal-close" id="service-modal-close" aria-label="Close specifications">&times;</button>
+      <span class="mono-tag text-cyan" id="modal-code"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <ul class="spec-list" id="modal-list"></ul>
+      <div class="modal-actions">
+        <a href="#contact" class="btn btn-primary" onclick="closeServiceModal()">Request This Service</a>
+        <a href="tel:+918778474470" class="btn btn-outline">Call +91 87784 74470</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
