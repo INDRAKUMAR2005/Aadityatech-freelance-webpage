@@ -1,24 +1,24 @@
 :root {
-  --bg-deep: #f4f8fc;
-  --bg-board: #e9f1f9;
+  --bg-deep: #ffffff;
+  --bg-board: #f0f9ff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f7fbff;
-  --border-trace: rgba(0, 119, 182, 0.16);
-  --border-bright: rgba(0, 119, 182, 0.45);
-  --cyan: #0077b6;
-  --cyan-bright: #00a8e8;
-  --cyan-dim: rgba(0, 119, 182, 0.09);
-  --orange: #ea580c;
-  --orange-dim: rgba(234, 88, 12, 0.11);
+  --bg-card-hover: #f8fcff;
+  --border-trace: rgba(14, 165, 233, 0.22);
+  --border-bright: rgba(14, 165, 233, 0.55);
+  --cyan: #0284c7;
+  --cyan-bright: #0ea5e9;
+  --cyan-dim: rgba(14, 165, 233, 0.1);
+  --orange: #ff6b00;
+  --orange-dim: rgba(255, 107, 0, 0.12);
   --green: #059669;
   --red: #dc2626;
-  --text-main: #0b192c;
+  --text-main: #0c1f38;
   --text-muted: #475569;
-  --font-display: 'Orbitron', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --radius: 12px;
-  --shadow-cyan: 0 10px 30px rgba(0, 119, 182, 0.1);
+  --radius: 14px;
+  --shadow-cyan: 0 12px 32px rgba(14, 165, 233, 0.12);
 }
 
 *, *::before, *::after {
@@ -37,11 +37,14 @@ html {
 body {
   position: relative;
   overflow-x: hidden;
-  line-height: 1.6;
+  line-height: 1.65;
+  background-color: #ffffff;
   background-image:
-    linear-gradient(rgba(0, 119, 182, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 119, 182, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(255, 107, 0, 0.07), transparent 34%),
+    linear-gradient(rgba(14, 165, 233, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 #pcb-canvas {
@@ -89,7 +92,7 @@ img {
 .telemetry-bar {
   position: relative;
   z-index: 50;
-  background: #eaf1f9;
+  background: linear-gradient(90deg, #e0f2fe 0%, #ffffff 50%, #fff7ed 100%);
   border-bottom: 1px solid var(--border-trace);
   padding: 0.45rem 0;
   font-size: 0.78rem;
@@ -252,9 +255,9 @@ img {
 .btn:hover { transform: translateY(-2px); }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--cyan), #005b8f);
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #ff6b00 130%);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 119, 182, 0.28);
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28);
 }
 
 .btn-outline {
@@ -421,9 +424,9 @@ img {
 
 /* Signal Bus Ticker */
 .signal-bus {
-  background: #e3edf7;
+  background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #ffedd5 100%);
   border-block: 1px solid var(--border-trace);
-  padding: 0.7rem 0;
+  padding: 0.75rem 0;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -452,7 +455,7 @@ img {
   padding: 5rem 0;
 }
 .section-alt {
-  background: rgba(233, 241, 249, 0.72);
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
   border-block: 1px solid var(--border-trace);
 }
 
@@ -510,7 +513,7 @@ img {
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 1.1rem;
-  background: rgba(0, 119, 182, 0.05);
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.08), rgba(255, 107, 0, 0.06));
   border-bottom: 1px solid var(--border-trace);
 }
 
@@ -926,7 +929,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Footer */
 .footer {
-  background: #eaf1f9;
+  background: linear-gradient(90deg, #e0f2fe 0%, #f8fbff 55%, #fff7ed 100%);
   border-top: 1px solid var(--border-trace);
   padding: 2.5rem 0 1.25rem;
 }
