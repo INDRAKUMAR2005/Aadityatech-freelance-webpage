@@ -330,6 +330,6 @@ document.getElementById('service-form').addEventListener('submit', e => {
   );
 
   document.getElementById('form-status').textContent =
-    `✓ Request prepared for ${service}. Opening email client to aadityatech123@gmail.com...`;
-  window.location.href = `mailto:aadityatech123@gmail.com?subject=${subject}&body=${body}`;
+    `✓ Request prepared for ${service}. Opening email client to aadityatech23@gmail.com...`;
+  window.location.href = `mailto:aadityatech23@gmail.com?subject=${subject}&body=${body}`;
 });
